@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import Editor, { DiffEditor } from '@monaco-editor/react';
 import type { Monaco } from '@monaco-editor/react';
 
@@ -25,10 +25,32 @@ export const MonacoEditorComponent: React.FC<MonacoEditorProps> = ({
 }) => {
   const editorRef = useRef<any>(null);
   const monacoRef = useRef<Monaco | null>(null);
+  const [isReady, setIsReady] = useState(false);
+
+  // Suppress ResizeObserver warnings globally
+  useEffect(() => {
+    const originalError = console.error;
+    const errorHandler = (...args: any[]) => {
+      if (
+        args[0]?.message?.includes('ResizeObserver') ||
+        (typeof args[0] === 'string' && args[0].includes('ResizeObserver'))
+      ) {
+        return;
+      }
+      originalError(...args);
+    };
+
+    console.error = errorHandler;
+
+    return () => {
+      console.error = originalError;
+    };
+  }, []);
 
   const handleEditorMount = (editor: any, monaco: Monaco) => {
     editorRef.current = editor;
     monacoRef.current = monaco;
+    setIsReady(true);
 
     // Define custom Warm Dark Workshop theme
     monaco.editor.defineTheme('warm-dark-workshop', {
@@ -59,10 +81,17 @@ export const MonacoEditorComponent: React.FC<MonacoEditorProps> = ({
     });
 
     monaco.editor.setTheme('warm-dark-workshop');
+
+    // Layout editor after mount to avoid resize issues
+    requestAnimationFrame(() => {
+      editor?.layout();
+    });
   };
 
   const handleDiffEditorMount = (editor: any, monaco: Monaco) => {
     monacoRef.current = monaco;
+    setIsReady(true);
+
     monaco.editor.defineTheme('warm-dark-workshop', {
       base: 'vs-dark',
       inherit: true,
@@ -93,6 +122,11 @@ export const MonacoEditorComponent: React.FC<MonacoEditorProps> = ({
     });
 
     monaco.editor.setTheme('warm-dark-workshop');
+
+    // Layout editor after mount to avoid resize issues
+    requestAnimationFrame(() => {
+      editor?.layout();
+    });
   };
 
   if (isDiff) {

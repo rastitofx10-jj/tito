@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, TrendingUp } from 'lucide-react';
+import { X, TrendingUp, TrendingDown, Zap } from 'lucide-react';
 
 interface Provider {
   id: string;
@@ -16,6 +16,7 @@ interface PILWidgetProps {
   currentProvider: Provider;
   onProviderChange: (provider: Provider) => void;
   providers: Provider[];
+  activeProvider?: string;
 }
 
 export const PILWidget: React.FC<PILWidgetProps> = ({
@@ -44,6 +45,17 @@ export const PILWidget: React.FC<PILWidgetProps> = ({
       default:
         return 'text-muted-foreground';
     }
+  };
+
+  const getLatencyTrend = (latencies: number[]) => {
+    if (latencies.length < 2) return null;
+    const recent = latencies[latencies.length - 1];
+    const previous = latencies[latencies.length - 2];
+    return recent < previous ? 'down' : 'up';
+  };
+
+  const getAverageLatency = (latencies: number[]) => {
+    return Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length);
   };
 
   return (
@@ -87,16 +99,28 @@ export const PILWidget: React.FC<PILWidgetProps> = ({
                 <span className="text-foreground font-mono">{Math.round(currentProvider.latency[currentProvider.latency.length - 1])}ms</span>
               </div>
               <div className="pt-2">
-                <div className="text-xs text-muted-foreground mb-1">Latency Sparkline</div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs text-muted-foreground">Latency Sparkline</span>
+                  <div className="flex items-center gap-1">
+                    <span className="text-xs font-semibold">{getAverageLatency(currentProvider.latency)}ms avg</span>
+                    {getLatencyTrend(currentProvider.latency) === 'down' ? (
+                      <TrendingDown className="w-3 h-3 text-green" />
+                    ) : (
+                      <TrendingUp className="w-3 h-3 text-red" />
+                    )}
+                  </div>
+                </div>
                 <div className="flex items-end gap-1 h-8">
                   {currentProvider.latency.map((lat, i) => {
                     const maxLat = Math.max(...currentProvider.latency);
-                    const height = (lat / maxLat) * 100;
+                    const minLat = Math.min(...currentProvider.latency);
+                    const range = maxLat - minLat || 1;
+                    const height = ((lat - minLat) / range) * 100;
                     return (
                       <div
                         key={i}
                         className="flex-1 rounded-t bg-blue/60 hover:bg-blue transition-smooth"
-                        style={{ height: `${height}%`, minHeight: '2px' }}
+                        style={{ height: `${Math.max(height, 20)}%`, minHeight: '2px' }}
                         title={`${lat}ms`}
                       />
                     );
@@ -110,40 +134,59 @@ export const PILWidget: React.FC<PILWidgetProps> = ({
           <div>
             <h4 className="text-xs font-semibold text-foreground mb-2">Available Providers</h4>
             <div className="space-y-2">
-              {providers.map((provider) => (
-                <button
-                  key={provider.id}
-                  onClick={() => {
-                    onProviderChange(provider);
-                    onClose();
-                  }}
-                  className={`w-full p-3 rounded border transition-smooth text-left ${
-                    provider.id === currentProvider.id
-                      ? 'border-accent bg-accent/10'
-                      : 'border-border bg-card hover:bg-card/80'
-                  }`}
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="text-sm font-medium text-foreground">{provider.name}</div>
-                    <div className={`text-xs font-semibold ${getStatusColor(provider.status)}`}>
-                      {provider.status.toUpperCase()}
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="text-muted-foreground">Trust:</span>
-                      <div className="w-16 h-1 rounded-full bg-muted">
-                        <div
-                          className={`h-full rounded-full ${getTrustColor(provider.trust)}`}
-                          style={{ width: `${provider.trust * 100}%` }}
-                        />
+              {providers.map((provider) => {
+                const trend = getLatencyTrend(provider.latency);
+                const avgLatency = getAverageLatency(provider.latency);
+                return (
+                  <button
+                    key={provider.id}
+                    onClick={() => {
+                      onProviderChange(provider);
+                      onClose();
+                    }}
+                    className={`w-full p-3 rounded border transition-smooth text-left ${
+                      provider.id === currentProvider.id
+                        ? 'border-accent bg-accent/10'
+                        : 'border-border bg-card hover:bg-card/80'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <Zap className="w-3 h-3 text-muted-foreground" />
+                        <span className="text-sm font-medium text-foreground">{provider.name}</span>
                       </div>
-                      <span className="text-foreground font-semibold">{Math.round(provider.trust * 100)}%</span>
+                      <div className={`text-xs font-semibold ${getStatusColor(provider.status)}`}>
+                        {provider.status.toUpperCase()}
+                      </div>
                     </div>
-                    <span className="text-muted-foreground">{Math.round(provider.latency[provider.latency.length - 1])}ms</span>
-                  </div>
-                </button>
-              ))}
+                    <div className="space-y-1 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">Trust:</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 h-1 rounded-full bg-muted">
+                            <div
+                              className={`h-full rounded-full ${getTrustColor(provider.trust)}`}
+                              style={{ width: `${provider.trust * 100}%` }}
+                            />
+                          </div>
+                          <span className="text-foreground font-semibold w-8 text-right">{Math.round(provider.trust * 100)}%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">Latency:</span>
+                        <div className="flex items-center gap-1">
+                          <span className="text-foreground font-mono">{avgLatency}ms</span>
+                          {trend === 'down' ? (
+                            <TrendingDown className="w-3 h-3 text-green" />
+                          ) : (
+                            <TrendingUp className="w-3 h-3 text-red" />
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
