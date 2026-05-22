@@ -1,0 +1,433 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   ECOS STUDIO: WARM DARK WORKSHOP DESIGN SYSTEM
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-green: #10b981;
+  --color-amber: #f59e0b;
+  --color-blue: #3b82f6;
+  --color-red: #ef4444;
+}
+
+:root {
+  /* Warm Dark Workshop Base Colors */
+  --ink: #14110d;
+  --cream: #f5f0e8;
+  --dust-1: #a89f96;
+  --dust-2: #8a8178;
+  --dust-3: #6b6258;
+  
+  /* Semantic Colors */
+  --green: #10b981;
+  --amber: #f59e0b;
+  --blue: #3b82f6;
+  --red: #ef4444;
+  
+  /* Warm Accents */
+  --warm-gold: #d97706;
+  --warm-copper: #b45309;
+  
+  /* Backgrounds & Surfaces */
+  --bg-primary: #14110d;
+  --bg-secondary: #1a1612;
+  --bg-tertiary: #201d19;
+  
+  /* Text Colors */
+  --text-primary: #f5f0e8;
+  --text-secondary: #a89f96;
+  --text-tertiary: #6b6258;
+  
+  /* Borders */
+  --border-subtle: rgba(245, 240, 232, 0.07);
+  --border-light: rgba(245, 240, 232, 0.12);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.7);
+  
+  /* Typography */
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Spacing & Layout */
+  --rail-width: 56px;
+  --stream-width: 360px;
+  --topbar-height: 40px;
+  --mission-dock-height: 120px;
+
+  --primary: var(--blue);
+  --primary-foreground: var(--cream);
+  --sidebar-primary: var(--blue);
+  --sidebar-primary-foreground: var(--cream);
+  --chart-1: var(--blue);
+  --chart-2: var(--amber);
+  --chart-3: var(--green);
+  --chart-4: var(--red);
+  --chart-5: var(--warm-gold);
+  --radius: 0.5rem;
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--cream);
+  --popover: var(--bg-tertiary);
+  --popover-foreground: var(--cream);
+  --secondary: var(--dust-2);
+  --secondary-foreground: var(--cream);
+  --muted: var(--dust-3);
+  --muted-foreground: var(--dust-1);
+  --accent: var(--amber);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --destructive-foreground: var(--cream);
+  --border: var(--border-subtle);
+  --input: var(--bg-tertiary);
+  --ring: var(--amber);
+  --sidebar: var(--bg-secondary);
+  --sidebar-foreground: var(--cream);
+  --sidebar-accent: var(--amber);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border-subtle);
+  --sidebar-ring: var(--amber);
+}
+
+.dark {
+  --primary: var(--blue);
+  --primary-foreground: var(--cream);
+  --sidebar-primary: var(--blue);
+  --sidebar-primary-foreground: var(--cream);
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: var(--bg-secondary);
+  --card-foreground: var(--cream);
+  --popover: var(--bg-tertiary);
+  --popover-foreground: var(--cream);
+  --secondary: var(--dust-2);
+  --secondary-foreground: var(--cream);
+  --muted: var(--dust-3);
+  --muted-foreground: var(--dust-1);
+  --accent: var(--amber);
+  --accent-foreground: var(--ink);
+  --destructive: var(--red);
+  --destructive-foreground: var(--cream);
+  --border: var(--border-subtle);
+  --input: var(--bg-tertiary);
+  --ring: var(--amber);
+  --chart-1: var(--blue);
+  --chart-2: var(--amber);
+  --chart-3: var(--green);
+  --chart-4: var(--red);
+  --chart-5: var(--warm-gold);
+  --sidebar: var(--bg-secondary);
+  --sidebar-foreground: var(--cream);
+  --sidebar-accent: var(--amber);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border-subtle);
+  --sidebar-ring: var(--amber);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  code, pre, .mono {
+    font-family: var(--font-mono);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  /* Semantic Color Utilities */
+  .semantic-amber {
+    @apply border-amber text-amber;
+  }
+
+  .semantic-green {
+    @apply border-green text-green;
+  }
+
+  .semantic-blue {
+    @apply border-blue text-blue;
+  }
+
+  .semantic-red {
+    @apply border-red text-red;
+  }
+
+  /* Status Indicators */
+  .status-healthy {
+    @apply bg-green/10 border border-green/30 text-green;
+  }
+
+  .status-caution {
+    @apply bg-amber/10 border border-amber/30 text-amber;
+  }
+
+  .status-running {
+    @apply bg-blue/10 border border-blue/30 text-blue;
+  }
+
+  .status-error {
+    @apply bg-red/10 border border-red/30 text-red;
+  }
+
+  /* Smooth Transitions */
+  .transition-smooth {
+    transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Focus Ring (Professional) */
+  .focus-ring:focus-visible {
+    @apply outline-none ring-2 ring-amber/50 ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* ============================================
+     ECOS LAYOUT SYSTEM
+     ============================================ */
+
+  .ecos-workspace {
+    @apply h-screen w-screen flex flex-col overflow-hidden bg-background;
+  }
+
+  .ecos-topbar {
+    @apply h-10 border-b border-border bg-background px-4 flex items-center justify-between;
+  }
+
+  .ecos-main {
+    @apply flex-1 flex overflow-hidden;
+  }
+
+  .ecos-rail {
+    @apply w-14 border-r border-border bg-background flex flex-col items-center py-2 gap-2;
+  }
+
+  .ecos-rail-icon {
+    @apply w-10 h-10 flex items-center justify-center rounded cursor-pointer hover:bg-muted;
+    transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .ecos-rail-icon.active {
+    @apply bg-accent text-background;
+  }
+
+  .ecos-center {
+    @apply flex-1 flex flex-col overflow-hidden;
+  }
+
+  .ecos-stream {
+    @apply w-96 border-l border-border bg-background flex flex-col overflow-hidden;
+  }
+
+  .ecos-stream-timeline {
+    @apply flex-1 overflow-y-auto p-3 space-y-2;
+  }
+
+  .ecos-stream-input {
+    @apply border-t border-border p-3 bg-background;
+  }
+
+  /* Activity Timeline Entry */
+  .timeline-entry {
+    @apply p-2 rounded border border-border bg-card text-sm text-foreground hover:border-border/50;
+    transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .timeline-entry.user {
+    @apply bg-blue/5 border-blue/20;
+  }
+
+  .timeline-entry.agent {
+    @apply bg-muted/5 border-muted/20;
+  }
+
+  .timeline-entry.system {
+    @apply bg-amber/5 border-amber/20;
+  }
+
+  .timeline-entry.error {
+    @apply bg-red/5 border-red/20;
+  }
+
+  /* Pill Badge */
+  .pill {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium border;
+  }
+
+  .pill-trust {
+    @apply border-green/30 bg-green/10 text-green;
+  }
+
+  .pill-caution {
+    @apply border-amber/30 bg-amber/10 text-amber;
+  }
+
+  .pill-error {
+    @apply border-red/30 bg-red/10 text-red;
+  }
+
+  /* HITL Amber Banner */
+  .hitl-banner {
+    @apply border-b-2 border-amber bg-amber/5 p-4 space-y-3 animate-in slide-in-from-top duration-300;
+  }
+
+  .hitl-banner.amber-state {
+    @apply border-l-4 border-l-amber;
+  }
+
+  /* Memory Chip */
+  .memory-chip {
+    @apply inline-flex items-center gap-1 px-2 py-1 rounded text-xs bg-blue/10 border border-blue/20 text-blue cursor-pointer hover:border-blue/40;
+    transition: all 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* Command Palette */
+  .command-palette {
+    @apply fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-20;
+  }
+
+  .command-palette-content {
+    @apply w-full max-w-2xl rounded-lg border border-border bg-card shadow-lg;
+  }
+
+  /* Modal/Dialog Overrides */
+  .modal-overlay {
+    @apply fixed inset-0 z-40 bg-black/50;
+  }
+
+  .modal-content {
+    @apply relative z-50 rounded-lg border border-border bg-card shadow-lg;
+  }
+
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@layer utilities {
+  @keyframes breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-amber {
+    0%, 100% { border-color: rgba(245, 158, 11, 0.3); }
+    50% { border-color: rgba(245, 158, 11, 0.8); }
+  }
+
+  .animate-breathe {
+    animation: breathe 3s ease-in-out infinite;
+  }
+
+  .animate-rise {
+    animation: rise 0.3s ease-out;
+  }
+
+  .animate-pulse-amber {
+    animation: pulse-amber 2s ease-in-out infinite;
+  }
+}
